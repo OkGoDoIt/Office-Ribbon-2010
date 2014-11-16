@@ -1,16 +1,10 @@
 (function( $ ){
-	$.fn.ribbon = function(id) {
-		if (!id) {
-			if (this.attr('id')) {
-				id = this.attr('id');
-			}
-		}
-		
+	$.fn.ribbon = function() {
+		ribObj = this;
+
 		var that = function() { 
 			return thatRet;
 		};
-		
-		
 		
 		var thatRet = that;
 		
@@ -25,16 +19,10 @@
 		that.returnFromBackstage = function() {
 			ribObj.removeClass('backstage');
 		}	
-		var ribObj = null;
-		
-		that.init = function(id) {
-			if (!id) {
-				id = 'ribbon';
-			}
-		
-			ribObj = $('#'+id);
-			ribObj.find('.ribbon-window-title').after('<div id="ribbon-tab-header-strip"></div>');
-			var header = ribObj.find('#ribbon-tab-header-strip');
+	
+		that.init = function() {
+			ribObj.find('.ribbon-window-title').after('<div class="ribbon-tab-header-strip"></div>');
+			var header = ribObj.find('.ribbon-tab-header-strip');
 			
 			ribObj.find('.ribbon-tab').each(function(index) {
 				var id = $(this).attr('id');
@@ -99,32 +87,12 @@
 					$(this).find('.ribbon-normal').addClass('ribbon-implicit-disabled');
 				}
 				
-				$(this).tooltip({
-					bodyHandler: function () {
-						if (!$(this).isEnabled()) { 
-							$('#tooltip').css('visibility', 'hidden');
-							return '';
-						}
-						
-						var tor = '';
 
-						if (jQuery(this).children('.button-help').size() > 0)
-							tor = (jQuery(this).children('.button-help').html());
-						else
-							tor = '';
-
-						if (tor == '') {
-							$('#tooltip').css('visibility', 'hidden');
-							return '';
-						}
-
-						$('#tooltip').css('visibility', 'visible');
-
-						return tor;
-					},
-					left: 0,
-					extraClass: 'ribbon-tooltip'
-				});
+			    var tor = '';
+			    if ($(this).children('.button-help').size() > 0) {
+				tor = (jQuery(this).children('.button-help').html());
+				//$(this).tooltip({"content": tor});
+			    }
 			});
 			
 			ribObj.find('.ribbon-section').each(function(index) {
@@ -139,12 +107,12 @@
 		}
 		
 		that.switchToTabByIndex = function(index) {
-			var headerStrip = $('#ribbon #ribbon-tab-header-strip');
+			var headerStrip = ribObj.find('.ribbon-tab-header-strip');
 			headerStrip.find('.ribbon-tab-header').removeClass('sel');
 			headerStrip.find('#ribbon-tab-header-'+index).addClass('sel');
 
-			$('#ribbon .ribbon-tab').hide();
-			$('#ribbon #'+tabNames[index]).show();
+			ribObj.find(".ribbon-tab").hide();
+			ribObj.find('#'+tabNames[index]).show();
 		}
 		
 		$.fn.enable = function() {
@@ -185,7 +153,7 @@
 		}
 	
 	
-		that.init(id);
+		that.init();
 	
 		$.fn.ribbon = that;
 	};

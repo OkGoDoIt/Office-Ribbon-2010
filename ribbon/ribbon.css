@@ -15,13 +15,12 @@ body
 	behavior: url(/PIE.htc);
 }
 
-#ribbon
+.ribbon
 {
 	font-family: "Segoe UI" , Verdana, Tahoma, Helvetica, sans-serif;
 
 	cursor: default;
 	font-size: 8pt;
-	padding-top: 10px;
 	background-color: #eaedf1;
 	border-bottom: 1px solid #8b9097;
 	-webkit-box-shadow: #8b9097 0px 1px 3px;
@@ -30,34 +29,33 @@ body
 	overflow: hidden;
 	behavior: url(/PIE.htc);
 	z-index: 25;
-	position: fixed;
 	top: 0;
 	left: 0;
 	right: 0;
-	height: 135px;
+	
 }
 
-#ribbon.backstage
+.ribbon.backstage
 {
 	height: auto;
 	bottom: 0;
 }
-#ribbon .ribbon-window-title
+.ribbon .ribbon-window-title
 {
 	text-align: center;
 	color: #000;
-	padding: 2px;
 	font-size: 10pt;
 	display: block;
 }
 
-#ribbon #ribbon-tab-header-strip
+.ribbon .ribbon-tab-header-strip
 {
+	display: none;
 	margin: 5px 0 0 10px;
 	white-space: nowrap;
 }
 
-#ribbon .ribbon-tab-header
+.ribbon .ribbon-tab-header
 {
 	display: inline;
 	margin: 0 5px;
@@ -72,12 +70,12 @@ body
 	z-index: 40;
 }
 
-#ribbon.backstage .ribbon-tab-header
+.ribbon.backstage .ribbon-tab-header
 {
 	border-bottom: 1px solid #1f48a1;
 }
 
-#ribbon .ribbon-tab-header:hover
+.ribbon .ribbon-tab-header:hover
 {
 	background: #f1f3f4;
 	border: 1px solid #b6babf;
@@ -85,12 +83,12 @@ body
 	cursor: pointer;
 }
 
-#ribbon.backstage .ribbon-tab-header
+.ribbon.backstage .ribbon-tab-header
 {
 	border-bottom: 1px solid #1f48a1;
 }
 
-#ribbon .ribbon-tab-header.sel, #ribbon .ribbon-tab-header.sel:hover
+.ribbon .ribbon-tab-header.sel, .ribbon .ribbon-tab-header.sel:hover
 {
 	background: #fff;
 	margin: -1px 4px;
@@ -100,7 +98,7 @@ body
 	z-index: 45;
 }
 
-#ribbon .ribbon-tab-header.file
+.ribbon .ribbon-tab-header.file
 {
 	padding: 5px 20px;
 	background: #2860b3;
@@ -115,7 +113,7 @@ body
 }
 
 
-#ribbon .ribbon-tab-header.file:hover
+.ribbon .ribbon-tab-header.file:hover
 {
 	background: #3870c3;
 	background: -webkit-gradient(linear, 0 0, 0 bottom, from(#5498f5), to(#3870c3));
@@ -127,7 +125,7 @@ body
 	z-index: 55;
 	position: relative;
 }
-#ribbon .ribbon-tab-header.file.sel
+.ribbon .ribbon-tab-header.file.sel
 {
 	background: #4488e5;
 	background: -webkit-gradient(linear, 0 0, 0 bottom, from(#2860b3), to(#4488e5));
@@ -140,11 +138,10 @@ body
 	position: relative;
 }
 
-#ribbon .ribbon-tab
+.ribbon .ribbon-tab
 {
-	height: 80px;
+	height: 45px;
 	padding: 5px;
-	margin-top: 5px;
 	border-top: 1px solid #b6babf;
 	background: #FFF url('rib-back.png') repeat-x bottom;
 	background: -webkit-gradient(linear, 0 0, 0 bottom, from(#ffffff), to(#eaedf1));
@@ -156,7 +153,7 @@ body
 	-pie-watch-ancestors: 2;
 }
 
-#ribbon .ribbon-tab.file
+.ribbon .ribbon-tab.file
 {
 	padding: 0;
 	margin-top: 5px;
@@ -177,13 +174,13 @@ body
 	z-index: 30;
 }
 
-#ribbon .ribbon-backstage
+.ribbon .ribbon-backstage
 {
 	display: none;
 }
 
 
-#ribbon.backstage .ribbon-backstage
+.ribbon.backstage .ribbon-backstage
 {
 	display: block;
 	position: absolute;
@@ -195,7 +192,7 @@ body
 	background-color: #FFF;
 }
 
-#ribbon .section-title
+.ribbon .section-title
 {
 	color: #5B626C;
 	text-align: center;
@@ -208,14 +205,14 @@ body
 
 }
 
-#ribbon .ribbon-section
+.ribbon .ribbon-section
 {
 	float: left;
 	position: relative;
-	height: 82px;
+	height: 50px;
 }
 
-#ribbon .ribbon-section-sep
+.ribbon .ribbon-section-sep
 {
 	border-left: 1px solid #E0E0E0;
 	border-right: 1px solid #fff;
@@ -226,7 +223,7 @@ body
 	float: left;
 }
 
-#ribbon .ribbon-button
+.ribbon .ribbon-button
 {
 	padding: 4px 6px;
 	border: 1px solid transparent;
@@ -236,7 +233,7 @@ body
 
 }
 
-#ribbon .ribbon-button-large
+.ribbon .ribbon-button-large
 {
 	text-align: center;
 	height: 58px;
@@ -244,7 +241,7 @@ body
 	float: left;
 }
 
-#ribbon .ribbon-button-small
+.ribbon .ribbon-button-small
 {
 	height: 14px;
 	padding: 3px 4px;
@@ -252,28 +249,28 @@ body
 
 }
 
-#ribbon .ribbon-button .button-help
+.ribbon .ribbon-button .button-help
 {
 	display: none;
 }
 
-#ribbon .ribbon-button .button-title
+.ribbon .ribbon-button .button-title
 {
 	color: #444;
 }
 
-#ribbon .ribbon-button-large .button-title
+.ribbon .ribbon-button-large .button-title
 {
 	clear: left;
 	display: block;
 }
 
-#ribbon .ribbon-button-large .ribbon-icon
+.ribbon .ribbon-button-large .ribbon-icon
 {
 	margin: auto;
 }
 
-#ribbon .ribbon-button-small .ribbon-icon
+.ribbon .ribbon-button-small .ribbon-icon
 {
 	width: 16px;
 	height: 16px;
@@ -281,78 +278,78 @@ body
 	clear: left;
 	margin: -1px 5px 0px 1px;
 }
-#ribbon .ribbon-button .ribbon-icon.ribbon-hot, #ribbon .ribbon-button .ribbon-icon.ribbon-disabled
+.ribbon .ribbon-button .ribbon-icon.ribbon-hot, .ribbon .ribbon-button .ribbon-icon.ribbon-disabled
 {
 	display: none;
 }
 
-#ribbon .ribbon-button-large .ribbon-icon.ribbon-normal
+.ribbon .ribbon-button-large .ribbon-icon.ribbon-normal
 {
 	display: block;
 }
 
-#ribbon .ribbon-button:hover .ribbon-icon.ribbon-normal
+.ribbon .ribbon-button:hover .ribbon-icon.ribbon-normal
 {
 	display: none;
 }
 
-#ribbon .ribbon-button-large:hover .ribbon-icon.ribbon-hot
+.ribbon .ribbon-button-large:hover .ribbon-icon.ribbon-hot
 {
 	display: block;
 }
-#ribbon .ribbon-button-small .ribbon-icon.ribbon-normal
+.ribbon .ribbon-button-small .ribbon-icon.ribbon-normal
 {
 	display: inline;
 }
 
-#ribbon .ribbon-button-small:hover .ribbon-icon.ribbon-hot
+.ribbon .ribbon-button-small:hover .ribbon-icon.ribbon-hot
 {
 	display: inline;
 }
 
-#ribbon .ribbon-button:hover, #ribbon .ribbon-button.sel
+.ribbon .ribbon-button:hover, .ribbon .ribbon-button.sel
 {
 	border: 1px solid #F1C43F;
 	background: #fdeeb3;
 	cursor: pointer;
 	
 }
-#ribbon .ribbon-button:active
+.ribbon .ribbon-button:active
 {
 	border: 1px solid #F1C43F;
 	background: #F1C43F;
 	cursor: pointer;
 }
 
-#ribbon .ribbon-button.disabled .ribbon-icon, #ribbon .ribbon-button.disabled:hover .ribbon-icon
+.ribbon .ribbon-button.disabled .ribbon-icon, .ribbon .ribbon-button.disabled:hover .ribbon-icon
 {
 	display: none;
 }
-#ribbon .ribbon-button.disabled .ribbon-icon.ribbon-disabled
+.ribbon .ribbon-button.disabled .ribbon-icon.ribbon-disabled
 {
 	display: block;
 	opacity: 0.8;
 
 }
-#ribbon .ribbon-button.disabled .ribbon-icon.ribbon-implicit-disabled
+.ribbon .ribbon-button.disabled .ribbon-icon.ribbon-implicit-disabled
 {
 	opacity: 0.4;
 }
 
-#ribbon .ribbon-button.disabled:hover
+.ribbon .ribbon-button.disabled:hover
 {
 	border: 1px solid transparent;
 	background: transparent;
 	cursor: default;
 }
-#ribbon .ribbon-button.disabled:active
+.ribbon .ribbon-button.disabled:active
 {
 	border: 1px solid transparent;
 	background: transparent;
 	cursor: default;
 }
 
-#ribbon .ribbon-button.disabled .button-title
+.ribbon .ribbon-button.disabled .button-title
 {
 	color: #888;
 }
