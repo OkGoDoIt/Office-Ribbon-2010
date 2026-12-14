@@ -7,3 +7,16 @@ Thumbs.db
 
 # Folder config file
 Desktop.ini
+
+############
+## Node / Vite
+############
+
+node_modules/
+dist/
+.vite/
+*.log
+npm-debug.log*
+.env
+.env.*
+.DS_Store

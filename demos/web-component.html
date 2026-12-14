@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Office Ribbon 2010 - Demo</title>
+  <link rel="stylesheet" href="/src/styles/ribbon.css" />
+  <style>
+    body {
+      margin: 0;
+      padding-top: 151px;
+      background-color: #c9cdd2;
+      font-family: "Segoe UI", Verdana, Tahoma, Helvetica, sans-serif;
+    }
+    .page {
+      border: 1px solid #a5acb5;
+      margin: 20px;
+      padding: 15px;
+      box-shadow: #000000 0 0 10px;
+      background: #ffffff;
+    }
+    .demo-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <office-ribbon id="ribbon" theme="blue" title="Ribbon App Test">
+    <div class="ribbon-tab file" id="file-tab">
+      <span class="ribbon-title">File</span>
+      <div class="ribbon-backstage">
+        This is the Backstage.<br /><br />
+
+        <button type="button" class="ribbon-backstage-btn">
+          <img class="ribbon-backstage-btn-icon" src="/demos/icons/normal/open-page.png" alt="Open" />
+          <span class="ribbon-backstage-btn-label">Open</span>
+          <span class="ribbon-backstage-btn-desc">Open a document from your computer</span>
+        </button>
+        <button type="button" class="ribbon-backstage-btn">
+          <img class="ribbon-backstage-btn-icon" src="/demos/icons/normal/save-page.png" alt="Save" />
+          <span class="ribbon-backstage-btn-label">Save</span>
+          <span class="ribbon-backstage-btn-desc">Save your document to your computer</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ribbon-tab" id="format-tab">
+      <span class="ribbon-title">Format</span>
+      <div class="ribbon-section">
+        <span class="section-title">Tables</span>
+        <div class="ribbon-button ribbon-button-large" id="add-table-btn">
+          <span class="button-title">Add<br />Table</span>
+          <span class="button-help">This button will add a table to your document.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/new-table.png" alt="" />
+          <img class="ribbon-icon ribbon-hot" src="/demos/icons/hot/new-table.png" alt="" />
+          <img class="ribbon-icon ribbon-disabled" src="/demos/icons/disabled/new-table.png" alt="" />
+        </div>
+        <div class="ribbon-button ribbon-button-large" id="open-table-btn">
+          <span class="button-title">Open<br />Table</span>
+          <span class="button-help">This button will open a table and add it to your document.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/open-table.png" alt="" />
+          <img class="ribbon-icon ribbon-hot" src="/demos/icons/hot/open-table.png" alt="" />
+          <img class="ribbon-icon ribbon-disabled" src="/demos/icons/disabled/open-table.png" alt="" />
+        </div>
+        <div class="ribbon-button ribbon-button-large disabled" id="del-table-btn">
+          <span class="button-title">Remove<br />Table</span>
+          <span class="button-help">This button will remove the selected table from your document.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/delete-table.png" alt="" />
+          <img class="ribbon-icon ribbon-hot" src="/demos/icons/hot/delete-table.png" alt="" />
+          <img class="ribbon-icon ribbon-disabled" src="/demos/icons/disabled/delete-table.png" alt="" />
+        </div>
+      </div>
+
+      <div class="ribbon-section">
+        <span class="section-title">Pages</span>
+        <div class="ribbon-button ribbon-button-large" id="add-page-btn">
+          <span class="button-title">Add<br />Page</span>
+          <span class="button-help">This button will add a page to your document.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/new-page.png" alt="" />
+          <img class="ribbon-icon ribbon-hot" src="/demos/icons/hot/new-page.png" alt="" />
+          <img class="ribbon-icon ribbon-disabled" src="/demos/icons/disabled/new-page.png" alt="" />
+        </div>
+        <div class="ribbon-button ribbon-button-large" id="open-page-btn">
+          <span class="button-title">Open<br />Page</span>
+          <span class="button-help">This button will open a page and add it to your document.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/open-page.png" alt="" />
+          <img class="ribbon-icon ribbon-hot" src="/demos/icons/hot/open-page.png" alt="" />
+          <img class="ribbon-icon ribbon-disabled" src="/demos/icons/disabled/open-page.png" alt="" />
+        </div>
+        <div class="ribbon-button ribbon-button-large disabled" id="del-page-btn">
+          <span class="button-title">Remove<br />Page</span>
+          <span class="button-help">This button will remove the selected page from your document.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/delete-page.png" alt="" />
+          <img class="ribbon-icon ribbon-hot" src="/demos/icons/hot/delete-page.png" alt="" />
+          <img class="ribbon-icon ribbon-disabled" src="/demos/icons/disabled/delete-page.png" alt="" />
+        </div>
+      </div>
+
+      <div class="ribbon-section">
+        <span class="section-title">Actions</span>
+        <div class="ribbon-button ribbon-button-small" id="run-btn">
+          <span class="button-title">Run</span>
+          <span class="button-help">This button will run the program.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/run.png" alt="" />
+          <img class="ribbon-icon ribbon-hot" src="/demos/icons/hot/run.png" alt="" />
+          <img class="ribbon-icon ribbon-disabled" src="/demos/icons/disabled/run.png" alt="" />
+        </div>
+        <div class="ribbon-button ribbon-button-small" id="repeat-btn">
+          <span class="button-title">Repeat</span>
+          <span class="button-help">This button will repeat something.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/repeat.png" alt="" />
+          <img class="ribbon-icon ribbon-hot" src="/demos/icons/hot/repeat.png" alt="" />
+          <img class="ribbon-icon ribbon-disabled" src="/demos/icons/disabled/repeat.png" alt="" />
+        </div>
+        <div class="ribbon-button ribbon-button-small disabled" id="save-btn">
+          <span class="button-title">Save</span>
+          <span class="button-help">This button will save your document.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/save.png" alt="" />
+          <img class="ribbon-icon ribbon-hot" src="/demos/icons/hot/save.png" alt="" />
+          <img class="ribbon-icon ribbon-disabled" src="/demos/icons/disabled/save.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <div class="ribbon-tab" id="next-tab">
+      <span class="ribbon-title">Options</span>
+      <div class="ribbon-section">
+        <span class="section-title">More Stuff</span>
+        <div class="ribbon-button ribbon-button-large" id="other-btn-1">
+          <span class="button-title">Other<br />Feature</span>
+          <span class="button-help">This button will do something else.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/bullet-orange.png" alt="" />
+        </div>
+        <div class="ribbon-button ribbon-button-large disabled" id="other-btn-2">
+          <span class="button-title">Remove<br />Table</span>
+          <span class="button-help">This button will remove the selected table from your document.</span>
+          <img class="ribbon-icon ribbon-normal" src="/demos/icons/normal/delete-table.png" alt="" />
+        </div>
+      </div>
+    </div>
+  </office-ribbon>
+
+  <div class="page">
+    <p>
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut adipiscing elementum massa, et mollis dolor semper sed. Donec et tortor nisi, sed pharetra elit. Praesent semper ullamcorper pharetra. Maecenas pulvinar commodo lobortis. Vestibulum at ipsum sed leo fermentum hendrerit. Suspendisse dictum nisi a velit cursus suscipit. Nullam et nibh ligula.
+    </p>
+
+    <div class="demo-actions">
+      <button type="button" id="enable-btn">Enable all actions</button>
+      <button type="button" id="disable-btn" style="display: none;">Disable some actions</button>
+      <label>
+        Theme:
+        <select id="theme-select">
+          <option value="blue">Word (Blue)</option>
+          <option value="green">Excel (Green)</option>
+          <option value="orange">PowerPoint (Orange)</option>
+          <option value="gold">Outlook 2010 (Gold)</option>
+          <option value="purple">OneNote (Purple)</option>
+          <option value="teal">Publisher (Teal)</option>
+          <option value="magenta">Access (Magenta)</option>
+          <option value="red">Classic Red</option>
+        </select>
+      </label>
+      <button type="button" onclick="location.href='/demos/react/index.html'">React Demo</button>
+    </div>
+
+    <p>
+      Mauris venenatis gravida neque at lacinia. Etiam quis ligula non sem feugiat gravida. Curabitur sit amet eros nisl, quis dictum arcu. Vivamus ut orci orci. Pellentesque id nisi lobortis leo ornare molestie nec non arcu. Duis eget turpis nec arcu facilisis tincidunt. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Duis enim erat, pulvinar id dictum sed, eleifend eu turpis. Duis ut consectetur metus. Phasellus feugiat pharetra nunc, in laoreet leo convallis ac. Sed quam lectus, tristique non convallis in, tempor vitae arcu. Ut ante velit, ultrices porttitor accumsan sed, tristique id nunc. Nulla eu nisi in odio dapibus aliquet. Vivamus rhoncus posuere lacus in ornare. Nulla vel mi augue, egestas pretium mi. Suspendisse ac lectus metus. In lacinia pulvinar massa ut convallis. Donec eu nulla nec libero semper accumsan.
+    </p>
+    <p>
+      Nulla facilisi. Donec placerat convallis fermentum. Nulla sed urna orci. Integer ligula orci, vulputate a porttitor sit amet, elementum eu lectus. Praesent quis ante et nibh cursus convallis in sed ligula. Nullam quis nisi vitae erat dictum feugiat. Pellentesque sit amet neque tellus. Quisque congue turpis sit amet nisl suscipit fermentum. Ut odio tortor, pellentesque non rutrum ac, facilisis sit amet nisl. Pellentesque feugiat dictum luctus. Nullam imperdiet metus id dui pharetra venenatis. In hac habitasse platea dictumst. Quisque ultrices, augue ut consequat molestie, neque magna tincidunt nunc, ac auctor metus ipsum eget risus. Aliquam eleifend vestibulum elit, quis tincidunt sapien hendrerit quis. Maecenas erat arcu, lacinia vel laoreet eget, tempor non velit. Proin diam magna, aliquet quis euismod imperdiet, commodo malesuada augue. Quisque sit amet risus massa, quis laoreet diam. Sed id lacus magna.
+    </p>
+  </div>
+
+  <script type="module">
+    import '/src/web-component/office-ribbon.js';
+
+    const ribbon = document.getElementById('ribbon');
+    const enableBtn = document.getElementById('enable-btn');
+    const disableBtn = document.getElementById('disable-btn');
+    const themeSelect = document.getElementById('theme-select');
+
+    const toggleIds = ['del-table-btn', 'del-page-btn', 'save-btn', 'other-btn-2'];
+
+    enableBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleIds.forEach((id) => ribbon.enableButton(id));
+      enableBtn.style.display = 'none';
+      disableBtn.style.display = 'inline-block';
+    });
+
+    disableBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleIds.forEach((id) => ribbon.disableButton(id));
+      disableBtn.style.display = 'none';
+      enableBtn.style.display = 'inline-block';
+    });
+
+    themeSelect.addEventListener('change', (e) => {
+      const next = e.target.value;
+      ribbon.setAttribute('theme', next);
+      document.body.style.backgroundColor = next === 'red' ? '#c7c7c7' : '#c9cdd2';
+    });
+
+    ribbon.addEventListener('ribbon:button-click', (e) => {
+      alert(`${e.detail.id} clicked`);
+    });
+  </script>
+</body>
+</html>

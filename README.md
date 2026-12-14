@@ -1,34 +1,77 @@
-Office 2010 Style Ribbon Toolbar in HTML/CSS/JS
-===============================================
+# Office Ribbon 2010 (Modernized)
 
-Originally posted at http://rogerpincombe.com/ribbon on June 8, 2011
+A modernized fork of the **Office 2010 Style Ribbon Toolbar** in HTML, CSS, and JavaScript, originally created by [Roger Pincombe](http://rogerpincombe.com/ribbon) (2011).
 
-I have created an implementation of the Office 2010 Ribbon toolbar that can be used in any website. It is written in HTML, CSS, and JS. Try a demo at http://okgodoit.com/ribbon/ or watch the video at http://www.youtube.com/watch?v=5YOpn2W-fQ8.
+Provides both a **React Component** (`<Ribbon>`) and a **Web Component** (`<office-ribbon>`) sharing a single themeable CSS layer (8 Office themes, zero jQuery).
 
-![example](http://rogerpincombe.com/wp-content/uploads/2011/06/light.png "example")
+## Preview & Build
 
-Some highlights
----------------
+```bash
+npm install
+npm run dev
+```
 
-  - Default (silver and blue) and alternate (silver and red) themes
-  - .less styling so you can make your own themes easily
-  - 2010-style Backstage feature (optional)
-  - 2 button sizes
-  - Buttons can have a disabled state
-  - Tabs, sections, and buttons can all have custom HTML (such as bold or entities) in their titles
-  - Optional hot and disabled icon states
-  - Full HTML in ScreenTip (tooltip) supported
-  - So far I’ve tested it in Chrome, Firefox, Safari, and IE 8+.
-  - Uses the jQuery framework.
+Open `http://localhost:5173/` to switch between the **React Component Demo** and the **Web Component Demo**.
 
-  
-There’s still a lot of work left to be done, but I wanted to get it on here.
+Build library bundles (`dist/react.js`, `dist/web-component.js`, `dist/ribbon.css`):
 
+```bash
+npm run build
+```
 
-Please note that you legally should license the ribbon UX from Microsoft (for free) at http://msdn.microsoft.com/en-us/office/aa973809.
+## Usage
 
+### React
 
-Shameless plug for my new project
----------------------------------
+```jsx
+import {
+  Ribbon,
+  RibbonBackstage,
+  BackstageButton,
+  RibbonTab,
+  RibbonSection,
+  RibbonButton,
+} from 'office-ribbon-2010/react';
+import 'office-ribbon-2010/styles.css';
 
-Do you want to look up people's personal information?  Try my new service, AllThePeople.net.  [AllThePeople is the personal contact information database](http://www.allthepeople.net) that allows you to look up information for anyone, including [personal email addresses for celebrities like Felicia Day](http://www.allthepeople.net/felicia-day), [birthdays of interesting entrepreneurs](http://www.allthepeople.net/tony-amoyal), and [the phone number of pioneers like Steve Wozniak](http://www.allthepeople.net/woz-woz).
+<Ribbon title="My App" theme="blue">
+  <RibbonBackstage title="File" sidebar={<BackstageButton title="Open" icon="..." />}>
+    <p>Backstage content</p>
+  </RibbonBackstage>
+  <RibbonTab id="home" title="Home">
+    <RibbonSection title="Actions">
+      <RibbonButton id="run" title="Run" size="small" icon="..." onClick={() => {}} />
+    </RibbonSection>
+  </RibbonTab>
+</Ribbon>;
+```
+
+### Web Component
+
+```html
+<link rel="stylesheet" href="office-ribbon-2010/styles.css" />
+<script type="module" src="office-ribbon-2010/web-component"></script>
+
+<office-ribbon title="My App" theme="blue">
+  <div class="ribbon-tab" id="home">
+    <span class="ribbon-title">Home</span>
+    <div class="ribbon-section">
+      <span class="section-title">Actions</span>
+      <div class="ribbon-button ribbon-button-small" id="run">
+        <span class="button-title">Run</span>
+        <img class="ribbon-icon ribbon-normal" src="path/to/run.png" alt="" />
+      </div>
+    </div>
+  </div>
+</office-ribbon>
+```
+
+### Custom Themes
+
+Built-in themes: `blue` (Word, default), `green` (Excel), `orange` (PowerPoint), `gold` (Outlook 2010), `purple` (OneNote), `teal` (Publisher), `magenta` (Access), and `red` (Classic Red). To add a custom theme, override the CSS variables in `src/styles/ribbon.css` under `[data-theme="your-theme"]`.
+
+## License & Credits
+
+- **License:** [MIT](LICENSE)
+- **Original Author:** Roger Pincombe (2011) — [rogerpincombe.com/ribbon](http://rogerpincombe.com/ribbon)
+- **Note:** Review Microsoft's Office UI licensing terms if using the Ribbon UX in commercial products.
