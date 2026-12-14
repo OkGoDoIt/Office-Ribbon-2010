@@ -1,0 +1,598 @@
+/* ==========================================================================
+   Office Ribbon 2010 - Shared Stylesheet
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme Variables & Root Container
+   -------------------------------------------------------------------------- */
+
+.office-ribbon,
+office-ribbon {
+  --ribbon-font: 'Segoe UI', Verdana, Tahoma, Helvetica, sans-serif;
+  --ribbon-bg: #eaedf1;
+  --ribbon-border: #8b9097;
+  --ribbon-tab-border: #b6babf;
+  --ribbon-text: #444444;
+  --ribbon-section-title: #5b626c;
+  --ribbon-sep-left: #e0e0e0;
+  --ribbon-sep-right: #ffffff;
+  --ribbon-tab-bg-top: #ffffff;
+  --ribbon-tab-bg-bottom: #eaedf1;
+  --ribbon-tab-hover-bg: #f1f3f4;
+  --ribbon-file-bg-top: #4488e5;
+  --ribbon-file-bg-bottom: #2860b3;
+  --ribbon-file-hover-top: #5498f5;
+  --ribbon-file-hover-bottom: #3870c3;
+  --ribbon-file-border: #1f48a1;
+  --ribbon-file-accent: #4488e5;
+  --ribbon-btn-hover-border: #f1c43f;
+  --ribbon-btn-hover-bg: #fdeeb3;
+  --ribbon-btn-active-bg: #f1c43f;
+  --ribbon-tooltip-bg-top: #ffffff;
+  --ribbon-tooltip-bg-bottom: #e5e5f0;
+  --ribbon-tooltip-border: #8b9097;
+  --ribbon-tooltip-shadow: #c6c9cd;
+
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  padding-top: 10px;
+  font-family: var(--ribbon-font);
+  font-size: 8pt;
+  cursor: default;
+  background-color: var(--ribbon-bg);
+  border-bottom: 1px solid var(--ribbon-border);
+  box-shadow: var(--ribbon-border) 0 1px 3px;
+  overflow: hidden;
+  user-select: none;
+  box-sizing: content-box;
+}
+
+.office-ribbon[data-theme='red'],
+office-ribbon[data-theme='red'] {
+  --ribbon-bg: #eaeaea;
+  --ribbon-border: #a4a4a4;
+  --ribbon-tab-border: #a4a4a4;
+  --ribbon-text: #282828;
+  --ribbon-section-title: #505050;
+  --ribbon-sep-left: #c7c7c7;
+  --ribbon-tab-bg-bottom: #eaeaea;
+  --ribbon-tab-hover-bg: #ffffff;
+  --ribbon-file-bg-top: #e93333;
+  --ribbon-file-bg-bottom: #b32727;
+  --ribbon-file-hover-top: #ff3939;
+  --ribbon-file-hover-bottom: #e93333;
+  --ribbon-file-border: #982121;
+  --ribbon-file-accent: #e93333;
+}
+
+/* Excel (Green) */
+.office-ribbon[data-theme='green'],
+office-ribbon[data-theme='green'] {
+  --ribbon-file-bg-top: #39a25c;
+  --ribbon-file-bg-bottom: #1e7145;
+  --ribbon-file-hover-top: #47b36b;
+  --ribbon-file-hover-bottom: #268352;
+  --ribbon-file-border: #145432;
+  --ribbon-file-accent: #217346;
+}
+
+/* PowerPoint 2010 (Orange) */
+.office-ribbon[data-theme='orange'],
+office-ribbon[data-theme='orange'] {
+  --ribbon-file-bg-top: #ec6c3b;
+  --ribbon-file-bg-bottom: #c24219;
+  --ribbon-file-hover-top: #f57e51;
+  --ribbon-file-hover-bottom: #d24b20;
+  --ribbon-file-border: #9a300e;
+  --ribbon-file-accent: #d24726;
+}
+
+/* Outlook 2010 (Gold / Amber) */
+.office-ribbon[data-theme='gold'],
+office-ribbon[data-theme='gold'] {
+  --ribbon-file-bg-top: #f5b62e;
+  --ribbon-file-bg-bottom: #ce7d09;
+  --ribbon-file-hover-top: #fcc345;
+  --ribbon-file-hover-bottom: #de8a0e;
+  --ribbon-file-border: #a86204;
+  --ribbon-file-accent: #dd8b0e;
+}
+
+/* OneNote (Purple) */
+.office-ribbon[data-theme='purple'],
+office-ribbon[data-theme='purple'] {
+  --ribbon-file-bg-top: #9d5cb8;
+  --ribbon-file-bg-bottom: #73378c;
+  --ribbon-file-hover-top: #ae6ec9;
+  --ribbon-file-hover-bottom: #83429d;
+  --ribbon-file-border: #56246b;
+  --ribbon-file-accent: #7719aa;
+}
+
+/* Publisher (Teal) */
+.office-ribbon[data-theme='teal'],
+office-ribbon[data-theme='teal'] {
+  --ribbon-file-bg-top: #18a39f;
+  --ribbon-file-bg-bottom: #036766;
+  --ribbon-file-hover-top: #22b8b4;
+  --ribbon-file-hover-bottom: #067d7b;
+  --ribbon-file-border: #024e4d;
+  --ribbon-file-accent: #088280;
+}
+
+/* Access 2010 (Magenta) */
+.office-ribbon[data-theme='magenta'],
+office-ribbon[data-theme='magenta'] {
+  --ribbon-file-bg-top: #d92365;
+  --ribbon-file-bg-bottom: #96093b;
+  --ribbon-file-hover-top: #e83576;
+  --ribbon-file-hover-bottom: #ad1048;
+  --ribbon-file-border: #74062b;
+  --ribbon-file-accent: #b5144d;
+}
+
+.office-ribbon.ribbon-static,
+office-ribbon[static] {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+}
+
+.office-ribbon.backstage,
+office-ribbon.backstage {
+  height: auto;
+  bottom: 0;
+}
+
+.office-ribbon.ribbon-static.backstage,
+office-ribbon[static].backstage {
+  min-height: 360px;
+}
+
+.office-ribbon .ribbon-window-title,
+office-ribbon .ribbon-window-title {
+  display: block;
+  padding: 2px;
+  text-align: center;
+  color: #000000;
+  font-size: 10pt;
+}
+
+/* --------------------------------------------------------------------------
+   2. Tab Header Strip
+   -------------------------------------------------------------------------- */
+
+.office-ribbon .ribbon-tab-header-strip,
+office-ribbon .ribbon-tab-header-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 5px 0 0 10px;
+  white-space: nowrap;
+}
+
+.office-ribbon .ribbon-tab-header,
+office-ribbon .ribbon-tab-header {
+  display: inline-block;
+  position: relative;
+  z-index: 40;
+  margin: 0 2px -1px 2px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 8pt;
+  line-height: normal;
+  color: var(--ribbon-text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--ribbon-tab-border);
+  border-radius: 4px 4px 0 0;
+}
+
+.office-ribbon.backstage .ribbon-tab-header,
+office-ribbon.backstage .ribbon-tab-header {
+  border-bottom: 1px solid var(--ribbon-file-border);
+}
+
+.office-ribbon .ribbon-tab-header:hover,
+office-ribbon .ribbon-tab-header:hover {
+  background: var(--ribbon-tab-hover-bg);
+  border: 1px solid var(--ribbon-tab-border);
+  cursor: pointer;
+}
+
+.office-ribbon .ribbon-tab-header.sel,
+.office-ribbon .ribbon-tab-header.sel:hover,
+office-ribbon .ribbon-tab-header.sel,
+office-ribbon .ribbon-tab-header.sel:hover {
+  z-index: 45;
+  background: #ffffff;
+  border: 1px solid var(--ribbon-tab-border);
+  border-bottom: 1px solid #ffffff;
+  cursor: default;
+}
+
+.office-ribbon .ribbon-tab-header.file,
+office-ribbon .ribbon-tab-header.file {
+  padding: 5px 20px;
+  color: #ffffff;
+  background: linear-gradient(to bottom, var(--ribbon-file-bg-top), var(--ribbon-file-bg-bottom));
+  border: 1px solid var(--ribbon-file-border);
+  border-bottom: 1px solid var(--ribbon-file-accent);
+  cursor: pointer;
+}
+
+.office-ribbon .ribbon-tab-header.file:hover,
+office-ribbon .ribbon-tab-header.file:hover {
+  position: relative;
+  z-index: 55;
+  background: linear-gradient(to bottom, var(--ribbon-file-hover-top), var(--ribbon-file-hover-bottom));
+  border: 1px solid var(--ribbon-file-border);
+  border-bottom: 1px solid var(--ribbon-file-accent);
+}
+
+.office-ribbon .ribbon-tab-header.file.sel,
+.office-ribbon .ribbon-tab-header.file.sel:hover,
+office-ribbon .ribbon-tab-header.file.sel,
+office-ribbon .ribbon-tab-header.file.sel:hover {
+  position: relative;
+  z-index: 55;
+  background: linear-gradient(to bottom, var(--ribbon-file-bg-bottom), var(--ribbon-file-bg-top));
+  border: 1px solid var(--ribbon-file-border);
+  border-bottom: 1px solid var(--ribbon-file-accent);
+  cursor: pointer;
+}
+
+.office-ribbon .ribbon-tab-header.disabled,
+.office-ribbon .ribbon-tab-header.disabled:hover,
+office-ribbon .ribbon-tab-header.disabled,
+office-ribbon .ribbon-tab-header.disabled:hover {
+  color: #888888;
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--ribbon-tab-border);
+  cursor: default;
+}
+
+/* --------------------------------------------------------------------------
+   3. Tab Panels
+   -------------------------------------------------------------------------- */
+
+.office-ribbon .ribbon-tab,
+office-ribbon .ribbon-tab {
+  display: none;
+  z-index: 30;
+  height: 86px;
+  min-width: 500px;
+  margin-top: 0;
+  padding: 6px 8px;
+  border-top: 1px solid var(--ribbon-tab-border);
+  background: linear-gradient(to bottom, var(--ribbon-tab-bg-top), var(--ribbon-tab-bg-bottom));
+  overflow: hidden;
+  box-sizing: content-box;
+}
+
+.office-ribbon .ribbon-tab.active,
+office-ribbon .ribbon-tab.active {
+  display: block;
+}
+
+.office-ribbon .ribbon-tab.file,
+office-ribbon .ribbon-tab.file {
+  z-index: 30;
+  height: auto;
+  min-width: 500px;
+  margin-top: 0;
+  padding: 4px 0 0 0;
+  border-top: 1px solid var(--ribbon-file-border);
+  background: linear-gradient(to right, var(--ribbon-file-accent) 15%, var(--ribbon-tab-bg-bottom) 100%);
+  overflow: auto;
+}
+
+/* --------------------------------------------------------------------------
+   4. Backstage View & Backstage Buttons
+   -------------------------------------------------------------------------- */
+
+.office-ribbon .ribbon-backstage,
+office-ribbon .ribbon-backstage {
+  display: none;
+}
+
+.office-ribbon.backstage .ribbon-backstage,
+office-ribbon.backstage .ribbon-backstage {
+  display: block;
+  min-height: calc(100vh - 60px);
+  padding: 14px 16px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+.office-ribbon.backstage .ribbon-backstage.ribbon-backstage-split,
+office-ribbon.backstage .ribbon-backstage.ribbon-backstage-split {
+  display: flex;
+  gap: 24px;
+  padding: 20px 24px;
+}
+
+.office-ribbon .ribbon-backstage-sidebar,
+office-ribbon .ribbon-backstage-sidebar {
+  flex: 0 0 220px;
+}
+
+.office-ribbon .ribbon-backstage-content,
+office-ribbon .ribbon-backstage-content {
+  flex: 1;
+  min-width: 0;
+  padding-left: 24px;
+  border-left: 1px solid #e0e0e0;
+}
+
+.office-ribbon .ribbon-backstage-btn,
+office-ribbon .ribbon-backstage-btn {
+  display: block;
+  position: relative;
+  width: 190px;
+  margin-bottom: 8px;
+  padding: 10px;
+  text-align: left;
+  font-family: inherit;
+  font-size: 9pt;
+  color: #000000;
+  border: 1px solid #c7c8c9;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #ffffff, #f0f2f3);
+  box-shadow: #c6c9cd 0 1px 3px;
+  cursor: pointer;
+}
+
+.office-ribbon .ribbon-backstage-btn:hover:not(.disabled),
+office-ribbon .ribbon-backstage-btn:hover:not(.disabled) {
+  border-color: var(--ribbon-btn-hover-border);
+  background: linear-gradient(to bottom, #fef9c9, #fee486);
+}
+
+.office-ribbon .ribbon-backstage-btn:active:not(.disabled),
+office-ribbon .ribbon-backstage-btn:active:not(.disabled) {
+  border-color: #c28a30;
+  background: linear-gradient(to bottom, #fee486, #ffd86b);
+}
+
+.office-ribbon .ribbon-backstage-btn.disabled,
+office-ribbon .ribbon-backstage-btn.disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.office-ribbon .ribbon-backstage-btn-icon,
+office-ribbon .ribbon-backstage-btn-icon {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 32px;
+  height: 32px;
+}
+
+.office-ribbon .ribbon-backstage-btn-label,
+office-ribbon .ribbon-backstage-btn-label {
+  display: block;
+  margin-left: 42px;
+  font-weight: bold;
+}
+
+.office-ribbon .ribbon-backstage-btn-desc,
+office-ribbon .ribbon-backstage-btn-desc {
+  display: block;
+  margin-top: 4px;
+  margin-left: 42px;
+  font-size: 8pt;
+  color: #444444;
+}
+
+/* --------------------------------------------------------------------------
+   5. Sections & Separators
+   -------------------------------------------------------------------------- */
+
+.office-ribbon .ribbon-section,
+office-ribbon .ribbon-section {
+  float: left;
+  position: relative;
+  height: 86px;
+}
+
+.office-ribbon .section-title,
+office-ribbon .section-title {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  clear: left;
+  text-align: center;
+  color: var(--ribbon-section-title);
+  pointer-events: none;
+}
+
+.office-ribbon .ribbon-section-sep,
+office-ribbon .ribbon-section-sep {
+  float: left;
+  position: relative;
+  width: 0;
+  height: 75px;
+  margin: 0 5px;
+  border-left: 1px solid var(--ribbon-sep-left);
+  border-right: 1px solid var(--ribbon-sep-right);
+}
+
+/* --------------------------------------------------------------------------
+   6. Ribbon Buttons (Base, Large, Small)
+   -------------------------------------------------------------------------- */
+
+.office-ribbon .ribbon-button,
+office-ribbon .ribbon-button {
+  padding: 4px 6px;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: normal;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-sizing: content-box;
+}
+
+.office-ribbon .ribbon-button-large,
+office-ribbon .ribbon-button-large {
+  float: left;
+  height: 58px;
+  min-width: 44px;
+  text-align: center;
+}
+
+.office-ribbon .ribbon-button-small,
+office-ribbon .ribbon-button-small {
+  height: 14px;
+  padding: 3px 4px;
+  text-align: left;
+}
+
+.office-ribbon .ribbon-button .button-help,
+office-ribbon .ribbon-button .button-help {
+  display: none;
+}
+
+.office-ribbon .ribbon-button .button-title,
+office-ribbon .ribbon-button .button-title {
+  color: var(--ribbon-text);
+}
+
+.office-ribbon .ribbon-button-large .button-title,
+office-ribbon .ribbon-button-large .button-title {
+  display: block;
+  clear: left;
+}
+
+.office-ribbon .ribbon-button:hover,
+.office-ribbon .ribbon-button.sel,
+office-ribbon .ribbon-button:hover,
+office-ribbon .ribbon-button.sel {
+  border: 1px solid var(--ribbon-btn-hover-border);
+  background: var(--ribbon-btn-hover-bg);
+  cursor: pointer;
+}
+
+.office-ribbon .ribbon-button:active,
+office-ribbon .ribbon-button:active {
+  border: 1px solid var(--ribbon-btn-hover-border);
+  background: var(--ribbon-btn-active-bg);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   7. Ribbon Button Icons & Disabled States
+   -------------------------------------------------------------------------- */
+
+.office-ribbon .ribbon-button-large .ribbon-icon,
+office-ribbon .ribbon-button-large .ribbon-icon {
+  margin: auto;
+}
+
+.office-ribbon .ribbon-button-small .ribbon-icon,
+office-ribbon .ribbon-button-small .ribbon-icon {
+  float: left;
+  clear: left;
+  width: 16px;
+  height: 16px;
+  margin: -1px 5px 0 1px;
+}
+
+.office-ribbon .ribbon-button .ribbon-icon.ribbon-hot,
+.office-ribbon .ribbon-button .ribbon-icon.ribbon-disabled,
+office-ribbon .ribbon-button .ribbon-icon.ribbon-hot,
+office-ribbon .ribbon-button .ribbon-icon.ribbon-disabled {
+  display: none;
+}
+
+.office-ribbon .ribbon-button-large .ribbon-icon.ribbon-normal,
+office-ribbon .ribbon-button-large .ribbon-icon.ribbon-normal {
+  display: block;
+}
+
+.office-ribbon .ribbon-button-small .ribbon-icon.ribbon-normal,
+office-ribbon .ribbon-button-small .ribbon-icon.ribbon-normal {
+  display: inline;
+}
+
+.office-ribbon .ribbon-button:hover .ribbon-icon.ribbon-normal,
+office-ribbon .ribbon-button:hover .ribbon-icon.ribbon-normal {
+  display: none;
+}
+
+.office-ribbon .ribbon-button-large:hover .ribbon-icon.ribbon-hot,
+office-ribbon .ribbon-button-large:hover .ribbon-icon.ribbon-hot {
+  display: block;
+}
+
+.office-ribbon .ribbon-button-small:hover .ribbon-icon.ribbon-hot,
+office-ribbon .ribbon-button-small:hover .ribbon-icon.ribbon-hot {
+  display: inline;
+}
+
+.office-ribbon .ribbon-button.disabled .ribbon-icon,
+.office-ribbon .ribbon-button.disabled:hover .ribbon-icon,
+office-ribbon .ribbon-button.disabled .ribbon-icon,
+office-ribbon .ribbon-button.disabled:hover .ribbon-icon {
+  display: none;
+}
+
+.office-ribbon .ribbon-button.disabled .ribbon-icon.ribbon-disabled,
+office-ribbon .ribbon-button.disabled .ribbon-icon.ribbon-disabled {
+  display: block;
+  opacity: 0.8;
+}
+
+.office-ribbon .ribbon-button-small.disabled .ribbon-icon.ribbon-disabled,
+office-ribbon .ribbon-button-small.disabled .ribbon-icon.ribbon-disabled {
+  display: inline;
+}
+
+.office-ribbon .ribbon-button.disabled .ribbon-icon.ribbon-implicit-disabled,
+office-ribbon .ribbon-button.disabled .ribbon-icon.ribbon-implicit-disabled {
+  opacity: 0.4;
+}
+
+.office-ribbon .ribbon-button.disabled:hover,
+.office-ribbon .ribbon-button.disabled:active,
+office-ribbon .ribbon-button.disabled:hover,
+office-ribbon .ribbon-button.disabled:active {
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: default;
+}
+
+.office-ribbon .ribbon-button.disabled .button-title,
+office-ribbon .ribbon-button.disabled .button-title {
+  color: #888888;
+}
+
+/* --------------------------------------------------------------------------
+   8. ScreenTip Tooltip
+   -------------------------------------------------------------------------- */
+
+.ribbon-tooltip {
+  position: fixed;
+  z-index: 5000;
+  width: 210px;
+  padding: 6px 8px;
+  font-family: 'Segoe UI', Verdana, Tahoma, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.35;
+  color: #222222;
+  border: 1px solid var(--ribbon-tooltip-border, #8b9097);
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--ribbon-tooltip-bg-top, #ffffff), var(--ribbon-tooltip-bg-bottom, #e5e5f0));
+  box-shadow: var(--ribbon-tooltip-shadow, #c6c9cd) 1px 1px 4px;
+  pointer-events: none;
+}
